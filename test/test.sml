@@ -247,6 +247,9 @@ struct
       val () = showIs "2^100"
                  ("-1267650600228229401496703205376.000000 + 0.000000i",
                   ~two100, 0.0)
+      (* 2^52 + 1: Poly/ML 5.9.2 converts such odd integers off by one *)
+      val () = showIs "2^52 + 1"
+                 ("4503599627370497.000000 + 0.000000i", 4503599627370497.0, 0.0)
       val () = showIs "nan" ("nan + nani", nan, nan)
       val () = showIs "infinities" ("-inf - infi", Real.negInf, Real.negInf)
       val () = showIs "inf" ("inf + infi", Real.posInf, Real.posInf)

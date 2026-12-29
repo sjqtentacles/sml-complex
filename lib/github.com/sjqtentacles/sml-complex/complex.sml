@@ -318,8 +318,10 @@ struct
     else
       let
         val {man, exp = e} = Real.toManExp (Real.abs r)
-        (* |man| < 1 has 53 significant bits; 2^53 = 9007199254740992. *)
-        val n = Real.toLargeInt IEEEReal.TO_NEAREST (man * 9007199254740992.0)
+        (* |man| < 1 has 53 significant bits; 2^53 = 9007199254740992. The
+           product is whole. TO_ZERO, because under TO_NEAREST Poly/ML 5.9.2 is
+           off by one on odd integers from 2^52 to 2^53. *)
+        val n = Real.toLargeInt IEEEReal.TO_ZERO (man * 9007199254740992.0)
                 * 1000000
         val k = e - 53
       in
