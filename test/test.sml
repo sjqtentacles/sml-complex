@@ -291,6 +291,18 @@ struct
       val () = closeTo "divide tiny by tiny"
                  (C.divide (C.complex (4E~200, 2E~200), C.complex (1E~200, 1E~200)),
                   (3.0, ~1.0))
+      val () = closeTo "divide subnormal by subnormal"
+                 (let val u = Math.pow (2.0, ~1070.0)
+                  in C.divide (C.complex (3.0 * u, 5.0 * u),
+                               C.complex (2.0 * u, u)) end, (2.2, 1.4))
+      val () = closeTo "divide by a subnormal, result close to overflow"
+                 (C.divide (C.complex (Math.pow (2.0, ~40.0), 0.0),
+                            C.complex (Math.pow (2.0, ~1060.0), 0.0)),
+                  (Math.pow (2.0, 1020.0), 0.0))
+      val () = closeTo "divide by the smallest real"
+                 (C.divide (C.complex (2.0, 0.0),
+                            C.complex (Math.pow (2.0, ~1074.0), 0.0)),
+                  (inf, 0.0))
       val () = closeTo "divide zero by tiny"
                  (C.divide (C.complex (0.0, 0.0), C.complex (1E~200, 0.0)),
                   (0.0, 0.0))

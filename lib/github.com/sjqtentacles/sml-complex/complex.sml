@@ -44,9 +44,9 @@ struct
 
   (* The plain formula when every product in it is well inside the range of
      `real`; otherwise scale the denominator to a largest component of 1 first,
-     and halve a large numerator so that its two products cannot overflow. A
-     zero, infinite or NaN operand has no such scale and keeps the plain
-     formula. *)
+     and halve a large numerator so that its two products cannot overflow, or
+     enlarge a tiny one so that they keep their digits. A zero, infinite or NaN
+     operand has no such scale and keeps the plain formula. *)
   fun divide ((a, b) : t, (c, d) : t) =
     let
       val n = maxAbs (a, b)
@@ -57,13 +57,15 @@ struct
       if usable n andalso usable m andalso not (moderate n andalso moderate m)
       then
         let
-          val h = if n > 1.0 then 0.5 else 1.0
+          val h = if n > 1.0 then 0.5
+                  else if n < 1E~200 then 1152921504606846976.0   (* 2^60 *)
+                  else 1.0
           val r = c / m
           val s = d / m
           val den = r * r + s * s
           val x = (h * a * r + h * b * s) / den
           val y = (h * b * r - h * a * s) / den
-        in (x / (h * m), y / (h * m)) end
+        in (x / m / h, y / m / h) end
       else if m > 0.0 andalso m < 1E~140 andalso n <= 0.0 then (0.0, 0.0)
       else
         let val den = c * c + d * d
