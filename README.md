@@ -67,12 +67,16 @@ val toString  : t -> string
 
 The transcendentals use the standard principal-branch definitions:
 `exp (a + bi) = e^a (cos b + i sin b)`, `ln z = ln |z| + i arg z`, principal
-`sqrt`, and `pow (z, w) = exp (w * ln z)`. The trig and hyperbolic functions
+`sqrt`, and `pow (z, w) = exp (w * ln z)` (with `pow (z, 0) = 1`, and
+`pow (0, w) = 0` when `Re w > 0`). The trig and hyperbolic functions
 follow the usual identities (e.g. `sin (a + bi) = sin a cosh b + i cos a sinh b`,
 `sinh (a + bi) = sinh a cos b + i cosh a sin b`); the inverses use the principal
 branches (`asin z = -i ln (iz + sqrt (1 - z^2))`, `acos z = pi/2 - asin z`,
-`atan z = (i/2)(ln (1 - iz) - ln (1 + iz))`, and the analogous inverse hyperbolic
-forms). `nthRoots (z, n)` returns the `n` solutions of `w^n = z`.
+`atan z = (i/2)(ln (1 - iz) - ln (1 + iz))`, the analogous inverse hyperbolic
+forms, and `acosh z = ln (z + sqrt (z + 1) * sqrt (z - 1))`). These formulas define
+the values; the implementation uses equivalent ones that stay accurate for tiny
+and huge arguments. `toString` prints 6 correctly rounded decimals at any
+magnitude, and `nan` / `inf` / `-inf` for non-finite components. `nthRoots (z, n)` returns the `n` solutions of `w^n = z`.
 
 ## Building and testing
 
